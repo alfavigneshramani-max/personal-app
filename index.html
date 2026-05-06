@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Menswear Tailor Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js"></script>
+</head>
+<body>
+    <div id="loginContainer" class="login-background">
+        <div class="login-card">
+            <div class="brand-row">
+                <div class="brand-icon"><i class="fas fa-store"></i></div>
+                <div>
+                    <h1>Sai Menswear</h1>
+                    <p>Secure tailor client dashboard</p>
+                </div>
+            </div>
+            <form id="loginForm">
+                <div class="login-title">
+                    <h2><i class="fas fa-user-lock"></i> Admin Login</h2>
+                </div>
+                <div class="form-group login-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" placeholder="admin@gmail.com" required>
+                </div>
+                <div class="form-group login-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <div id="loginError" class="error"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="appContainer" class="container hidden">
+        <header>
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h1>Sai Menswear</h1>
+            </div>
+            <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </header>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="addClient">Add Client</button>
+            <button class="tab-btn" data-tab="clients">Clients</button>
+        </nav>
+        <div id="dashboard" class="tab-content active">
+            <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="totalClients">0</h3>
+                    <p>Total Clients</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h3 id="totalShirts">0</h3>
+                    <p>Shirt Orders</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-stream"></i>
+                    <h3 id="totalPants">0</h3>
+                    <p>Pant Orders</p>
+                </div>
+            </div>
+        </div>
+        <div id="addClient" class="tab-content">
+            <h2><i class="fas fa-plus-circle"></i> Add New Client</h2>
+            <form id="clientForm">
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Client Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName"><i class="fas fa-user"></i> Client Name:</label>
+                            <input type="text" id="clientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone:</label>
+                            <input type="tel" id="phone">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h3><i class="fas fa-tshirt"></i> Shirt Measurements</h3>
+                    <div id="shirtFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="shirtChest"><i class="fas fa-arrows-alt-h"></i> Chest:</label>
+                                <input type="number" id="shirtChest" step="0.1" placeholder="inches">
+                            </div>
+                            <div class="form-group">
+                                <label for="shirtWaist"><i class="fas fa-arrows-alt-h"></i> Waist:</label>
+                                <input type="number" id="shirtWaist" step="0.1" placeholder="inches">
+                            </div>
+                            <div class="form-group">
+                                <label for="shirtLength"><i class="fas fa-arrows-alt-v"></i> Length:</label>
+                                <input type="number" id="shirtLength" step="0.1" placeholder="inches">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="shirtShoulder"><i class="fas fa-arrows-alt"></i> Shoulder:</label>
+                                <input type="number" id="shirtShoulder" step="0.1" placeholder="inches">
+                            </div>
+                            <div class="form-group">
+                                <label for="shirtSleeve"><i class="fas fa-hand-paper"></i> Sleeve:</label>
+                                <input type="number" id="shirtSleeve" step="0.1" placeholder="inches">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="addShirtField"><i class="fas fa-plus"></i> Add Custom Field</button>
+                </div>
+                <div class="form-section">
+                    <h3><i class="fas fa-stream"></i> Pant Measurements</h3>
+                    <div id="pantFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pantWaist"><i class="fas fa-arrows-alt-h"></i> Waist:</label>
+                                <input type="number" id="pantWaist" step="0.1" placeholder="inches">
+                            </div>
+                            <div class="form-group">
+                                <label for="pantLength"><i class="fas fa-arrows-alt-v"></i> Length:</label>
+                                <input type="number" id="pantLength" step="0.1" placeholder="inches">
+                            </div>
+                            <div class="form-group">
+                                <label for="pantInseam"><i class="fas fa-ruler-vertical"></i> Inseam:</label>
+                                <input type="number" id="pantInseam" step="0.1" placeholder="inches">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="addPantField" class="secondary-btn"><i class="fas fa-plus"></i> Add Pant Custom Field</button>
+                </div>
+                <div class="form-section">
+                    <h3><i class="fas fa-sticky-note"></i> Additional Notes</h3>
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> Notes:</label>
+                        <textarea id="notes"></textarea>
+                    </div>
+                </div>
+                <button type="submit"><i class="fas fa-save"></i> Save Client</button>
+            </form>
+        </div>
+        <div id="clients" class="tab-content">
+            <h2><i class="fas fa-list"></i> Clients</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by client name...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div id="clientDetails"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
